@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WZPA White Eagle Incident Report</title>
+
   <!-- Uploadcare widget -->
   <script>
-    UPLOADCARE_PUBLIC_KEY = '6c0fa387e71fbce8ccd9'; 
+    UPLOADCARE_PUBLIC_KEY = '6c0fa387e71fbce8ccd9';
   </script>
   <script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js"></script>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -31,41 +33,86 @@
       cursor: pointer;
     }
     button:hover { background-color: #0d6efd; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
 
-  <h1>WZPA White Eagle Incident Report</h1>
+<h1>WZPA White Eagle Incident Report</h1>
 
-  <form id="wzpaForm" action="https://formsubmit.co/sarrianwzpa@gmail.com" method="POST">
-    <!-- Wyłącz captcha FormSubmit -->
-    <input type="hidden" name="_captcha" value="false">
+<form action="https://formsubmit.co/sarrianwzpa@gmail.com" method="POST">
+  <input type="hidden" name="_captcha" value="false">
 
-    <label>Nickname*</label>
-    <input type="text" name="Nickname" placeholder="Your nickname" required>
+  <label>Nickname*</label>
+  <input type="text" name="Nickname" required>
 
-    <label>Plundered by*</label>
-    <input type="text" name="PlunderedBy" placeholder="Nickname of plunderer" required>
+  <label>Reported Player*</label>
+  <input type="text" name="ReportedPlayer" required>
 
-    <label>Enemy Alliance*</label>
-    <input type="text" name="EnemyAlliance" placeholder="Enemy alliance name" required>
+  <label>Enemy Alliance*</label>
+  <input type="text" name="EnemyAlliance" required>
 
-    <label>Incident Type*</label>
-    <select name="IncidentType" required>
-      <option value="">Select incident type</option>
-      <option>Truck Plunder</option>
-      <option>Secret Mission Plunder</option>
+  <!-- GŁÓWNY WYBÓR -->
+  <label>Incident Category*</label>
+  <select name="IncidentCategory" id="incidentCategory" required>
+    <option value="">Select category</option>
+    <option value="Attack">Attack</option>
+    <option value="Plunder">Plunder</option>
+  </select>
+
+  <!-- ATTACK -->
+  <div id="attackOptions" class="hidden">
+    <label>Attack Target*</label>
+    <select name="AttackTarget">
+      <option value="">Select target</option>
+      <option value="Mine">Mine</option>
+      <option value="Base">Base</option>
     </select>
+  </div>
 
-    <label>Screenshot*</label>
-    <input type="hidden" role="uploadcare-uploader" name="Screenshot" data-clearable="true" required>
+  <!-- PLUNDER -->
+  <div id="plunderOptions" class="hidden">
+    <label>Plunder Type*</label>
+    <select name="PlunderType">
+      <option value="">Select plunder type</option>
+      <option value="Secret Mission">Secret Mission</option>
+      <option value="Truck">Truck</option>
+    </select>
+  </div>
 
-    <button type="submit">Submit Report</button>
-  </form>
+  <label>Screenshot*</label>
+  <input
+    type="hidden"
+    role="uploadcare-uploader"
+    name="Screenshot"
+    data-clearable="true"
+    required
+  >
 
-  <p style="margin-top:20px; font-size:0.9em; text-align:center;">
-    After submitting, you will receive a confirmation email.
-  </p>
+  <button type="submit">Submit Report</button>
+</form>
+
+<p style="margin-top:20px; font-size:0.9em; text-align:center;">
+  After submitting, you will receive a confirmation email.
+</p>
+
+<script>
+  const category = document.getElementById('incidentCategory');
+  const attack = document.getElementById('attackOptions');
+  const plunder = document.getElementById('plunderOptions');
+
+  category.addEventListener('change', () => {
+    attack.classList.add('hidden');
+    plunder.classList.add('hidden');
+
+    if (category.value === 'Attack') {
+      attack.classList.remove('hidden');
+    }
+    if (category.value === 'Plunder') {
+      plunder.classList.remove('hidden');
+    }
+  });
+</script>
 
 </body>
 </html>
