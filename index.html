@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WZPA White Eagle Incident Report</title>
+  <!-- Uploadcare widget -->
+  <script>
+    UPLOADCARE_PUBLIC_KEY = '6c0fa387e71fbce8ccd9'; 
+  </script>
+  <script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+    h1 { text-align: center; }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    label { font-weight: bold; }
+    input, select, button {
+      padding: 10px;
+      font-size: 1em;
+      width: 100%;
+    }
+    button {
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0d6efd; }
+  </style>
+</head>
+<body>
+
+  <h1>WZPA White Eagle Incident Report</h1>
+
+  <form id="wzpaForm" action="https://formsubmit.co/sarrianwzpa@gmail.com" method="POST">
+    <!-- Wyłącz captcha FormSubmit -->
+    <input type="hidden" name="_captcha" value="false">
+
+    <label>Nickname*</label>
+    <input type="text" name="Nickname" placeholder="Your nickname" required>
+
+    <label>Plundered by*</label>
+    <input type="text" name="PlunderedBy" placeholder="Nickname of plunderer" required>
+
+    <label>Enemy Alliance*</label>
+    <input type="text" name="EnemyAlliance" placeholder="Enemy alliance name" required>
+
+    <label>Incident Type*</label>
+    <select name="IncidentType" required>
+      <option value="">Select incident type</option>
+      <option>Truck Plunder</option>
+      <option>Secret Mission Plunder</option>
+    </select>
+
+    <label>Screenshot*</label>
+    <input type="hidden" role="uploadcare-uploader" name="Screenshot" data-clearable="true" required>
+
+    <button type="submit">Submit Report</button>
+  </form>
+
+  <p style="margin-top:20px; font-size:0.9em; text-align:center;">
+    After submitting, you will receive a confirmation email.
+  </p>
+
+</body>
+</html>
